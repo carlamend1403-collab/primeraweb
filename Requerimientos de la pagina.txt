@@ -1,0 +1,345 @@
+# 📋 Especificaciones Técnicas — Landing Page
+## **Developper Inc**
+### Servicios de Desarrollo Web Personalizado
+
+---
+
+## 1. RESUMEN EJECUTIVO
+
+| Aspecto | Valor |
+|---------|-------|
+| **Nombre** | Developper Inc |
+| **Slogan** | "Con tecnología avanzando hacia el futuro" |
+| **Sector** | Servicios de desarrollo de páginas web |
+| **Tipo** | Landing Page estática (sin base de datos) |
+| **Stack Tecnológico** | Vue 3 + HTML5 + Tailwind CSS |
+| **Hosting** | GitHub + Netlify |
+| **Multilenguaje** | Español / Inglés |
+| **Modo visual** | Solo modo claro |
+| **Estilo** | Moderno, denso en información, animaciones suaves |
+
+---
+
+## 2. ARQUITECTURA DE COMPONENTES (Vue 3)
+
+src/
+├── components/              # Bloques reutilizables de UI
+│   ├── Navbar.vue           # Menú de navegación fijo superior
+│   ├── HeroBanner.vue       # Sección principal con slogan
+│   ├── Servicios.vue        # Grid de servicios ofrecidos
+│   ├── Nosotros.vue         # Información de la empresa
+│   ├── Testimonios.vue      # Carrusel de opiniones de clientes
+│   ├── Equipo.vue           # Miembros del equipo (ilustraciones)
+│   ├── Precios.vue          # Tabla/planes de precios
+│   ├── Contacto.vue         # Formulario de contacto (solo frontend)
+│   ├── Footer.vue           # Pie de página
+│   └── LanguageSwitcher.vue # Botón ES / EN
+│
+├── views/
+│   └── Home.vue             # Página única que ensambla todos los componentes
+│
+├── assets/
+│   ├── images/              # Ilustraciones e íconos
+│   └── i18n/                # Archivos de traducción
+│       ├── es.json          # Textos en español
+│       └── en.json          # Textos en inglés
+│
+├── App.vue                  # Componente raíz
+├── main.js                  # Punto de entrada
+└── index.html               # Plantilla HTML base
+plain
+Copy
+
+
+### Flujo de datos:
+- **No hay estado global complejo** → cada componente maneja su propia información
+- **Cambio de idioma** → un único archivo de configuración (`i18n`) que todos los componentes leen
+- **Formulario de contacto** → envío directo a servicio externo (Netlify Forms o Formspree), sin servidor propio
+
+---
+
+## 3. SECCIONES DE LA LANDING PAGE
+
+### 3.1 Navbar (Barra de Navegación)
+| Elemento | Descripción |
+|----------|-------------|
+| Posición | Fija en la parte superior al hacer scroll |
+| Contenido | Logo "Developper Inc" + enlaces a secciones + botón ES/EN |
+| Comportamiento | Se oculta/muestra suavemente al scroll |
+| Responsive | Menú hamburguesa en móviles |
+
+**Enlaces del menú:**
+- Inicio / Home
+- Servicios / Services
+- Nosotros / About Us
+- Testimonios / Testimonials
+- Precios / Pricing
+- Contacto / Contact
+
+---
+
+### 3.2 Hero Banner (Sección Principal)
+| Elemento | Descripción |
+|----------|-------------|
+| Título grande | "Developper Inc" |
+| Subtítulo | "Con tecnología avanzando hacia el futuro" |
+| Descripción | "Páginas web personalizadas que impulsan tu negocio hacia el futuro digital" |
+| CTA Principal | Botón "Ver Servicios" → scroll a sección Servicios |
+| Fondo | Gradiente suave o patrón geométrico abstracto (ilustración, no foto) |
+| Animación | Texto aparece con fade-in suave al cargar la página |
+
+---
+
+### 3.3 Servicios
+| Elemento | Descripción |
+|----------|-------------|
+| Layout | Grid de 3-4 tarjetas en desktop, 1-2 en móvil |
+| Contenido por tarjeta | Ícono ilustrado + título + descripción breve |
+
+**Servicios sugeridos (ejemplos):**
+| Servicio | Descripción ES | Descripción EN |
+|----------|----------------|----------------|
+| Diseño Web Personalizado | Creamos sitios únicos adaptados a tu marca | Custom websites tailored to your brand |
+| Desarrollo Frontend | Interfaces modernas con Vue y tecnología de punta | Modern interfaces with cutting-edge Vue tech |
+| Optimización SEO | Mejoramos tu visibilidad en buscadores | Improve your search engine visibility |
+| Mantenimiento Web | Soporte continuo para tu sitio | Ongoing support for your website |
+
+**Animación:** Tarjetas aparecen con stagger (una tras otra) al hacer scroll
+
+---
+
+### 3.4 Nosotros (About Us)
+| Elemento | Descripción |
+|----------|-------------|
+| Layout | Dos columnas: texto a la izquierda, ilustración a la derecha |
+| Contenido | Historia breve de Developper Inc, misión, valores |
+| Ilustración | Gráfico abstracto de equipo trabajando con tecnología |
+
+**Texto sugerido ES:**
+> "En Developper Inc nos especializamos en crear experiencias web únicas. Combinamos diseño moderno con tecnología de vanguardia para llevar tu presencia digital al siguiente nivel."
+
+---
+
+### 3.5 Testimonios (Carrusel)
+| Elemento | Descripción |
+|----------|-------------|
+| Layout | Carrusel deslizable horizontal |
+| Contenido | 4-6 testimonios de clientes ficticios (placeholders) |
+| Por testimonio | Cita + nombre + cargo/empresa + avatar ilustrado |
+
+**Ejemplo de testimonio:**
+> "Developper Inc transformó completamente nuestra presencia online. El resultado superó todas nuestras expectativas."
+> — **María González**, CEO de TechStart
+
+**Animación:** Deslizamiento suave automático cada 5 segundos + flechas manuales
+
+---
+
+### 3.6 Equipo
+| Elemento | Descripción |
+|----------|-------------|
+| Layout | Grid de tarjetas con ilustraciones de personas |
+| Contenido | Nombre + rol + breve descripción |
+
+**Miembros sugeridos (placeholders):**
+| Nombre | Rol |
+|--------|-----|
+| [Nombre 1] | Desarrollador Frontend |
+| [Nombre 2] | Diseñador UX/UI |
+| [Nombre 3] | Especialista SEO |
+| [Nombre 4] | Project Manager |
+
+---
+
+### 3.7 Precios
+| Elemento | Descripción |
+|----------|-------------|
+| Layout | 3 tarjetas de precios en fila |
+| Estructura | Nombre del plan + precio + lista de características + botón CTA |
+
+**Planes sugeridos:**
+
+| Plan Básico | Plan Profesional | Plan Empresarial |
+|-------------|------------------|------------------|
+| $XXX/mes | $XXX/mes | $XXX/mes |
+| Landing page simple | Sitio web multipágina | Solución completa personalizada |
+| Diseño responsive | Todo lo del Básico + | Todo lo del Profesional + |
+| 1 revisión | 3 revisiones | Revisiones ilimitadas |
+| Soporte por email | Soporte prioritario | Soporte dedicado 24/7 |
+| **Elegir plan** | **Elegir plan** (destacado) | **Elegir plan** |
+
+> **Nota:** Los precios son placeholders. El botón redirige al formulario de contacto.
+
+---
+
+### 3.8 Contacto
+| Elemento | Descripción |
+|----------|-------------|
+| Layout | Formulario centrado |
+| Campos | Nombre, Email, Teléfono (opcional), Mensaje |
+| Botón | "Enviar mensaje" |
+| Procesamiento | **Netlify Forms** (gratuito, sin backend propio) |
+
+**Configuración Netlify Forms:**
+- Se añade atributo `netlify` al `<form>` en HTML
+- Netlify captura los envíos y los muestra en el panel de control
+- Opcional: redirección a página de "Gracias"
+
+---
+
+### 3.9 Footer
+| Elemento | Descripción |
+|----------|-------------|
+| Contenido | Copyright © 2026 Developper Inc + enlace "Volver arriba" |
+| Diseño | Minimalista, fondo oscuro con texto claro |
+
+---
+
+## 4. PALETA DE COLORES Y TIPOGRAFÍA
+
+### Paleta (propuesta moderna/densa)
+| Uso | Color | Código Tailwind |
+|-----|-------|-----------------|
+| Color primario | Azul tecnológico | `blue-600` / `#2563EB` |
+| Color secundario | Cian/Azul claro | `cyan-500` / `#06B6D4` |
+| Fondo principal | Blanco | `white` / `#FFFFFF` |
+| Fondo alternativo | Gris muy claro | `gray-50` / `#F9FAFB` |
+| Texto principal | Gris oscuro | `gray-800` / `#1F2937` |
+| Texto secundario | Gris medio | `gray-500` / `#6B7280` |
+| Acento/CTA | Azul primario con hover en `blue-700` | |
+
+### Tipografía
+| Elemento | Fuente | Peso |
+|----------|--------|------|
+| Títulos principales | Inter (sans-serif) | 700 (Bold) |
+| Subtítulos | Inter | 600 (Semibold) |
+| Cuerpo de texto | Inter | 400 (Regular) |
+| Botones/CTA | Inter | 500 (Medium) |
+
+> Tailwind usa Inter por defecto. No requiere configuración extra.
+
+---
+
+## 5. ANIMACIONES Y EFECTOS VISUALES
+
+| Animación | Ubicación | Tipo |
+|-----------|-----------|------|
+| Fade-in al cargar | Hero Banner | Opacidad 0→1, duración 1s |
+| Scroll reveal | Todas las secciones | Elementos aparecen al entrar en viewport |
+| Stagger cards | Servicios, Equipo, Precios | Tarjetas aparecen una tras otra (0.1s de delay) |
+| Hover en tarjetas | Servicios, Precios | Escala ligera 1.02 + sombra aumentada |
+| Navbar scroll | Navbar | Fondo se vuelve sólido al bajar |
+| Carrusel auto | Testimonios | Deslizamiento cada 5s, transición suave |
+
+**Librería sugerida:** `AOS` (Animate On Scroll) o animaciones CSS nativas de Tailwind + Vue transitions.
+
+---
+
+## 6. MULTILENGUAJE (ES / EN)
+
+### Implementación:
+- Archivo `es.json` con todas las frases en español
+- Archivo `en.json` con todas las frases en inglés
+- Componente `LanguageSwitcher.vue` con botón toggle ES ↔ EN
+- Al cambiar idioma, toda la página se actualiza instantáneamente
+
+### Áreas traducidas:
+- Todo el texto de la interfaz
+- Contenido de secciones (Servicios, Nosotros, Testimonios)
+- Placeholders del formulario
+- Botones y CTAs
+
+---
+
+## 7. SEGURIDAD (Configuración para Netlify)
+
+| Medida | Implementación |
+|--------|----------------|
+| **HTTPS forzado** | Netlify lo activa automáticamente con certificado SSL |
+| **Content Security Policy (CSP)** | Configurar en `netlify.toml` para prevenir XSS |
+| **Headers de seguridad** | X-Frame-Options, X-Content-Type-Options |
+| **Formulario protegido** | Netlify Forms incluye honeypot anti-spam |
+| **Sin datos sensibles** | No se almacenan contraseñas ni información bancaria |
+| **Dependencias actualizadas** | Usar solo Vue 3 estable y Tailwind CSS oficial |
+
+### Archivo `netlify.toml` (configuración de despliegue):
+```toml
+[build]
+  publish = "dist"
+  command = "npm run build"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+8. DESPLIEGUE (GitHub → Netlify)
+Paso a paso (simplificado):
+
+    Crear repositorio en GitHub
+        Subir el código del proyecto Vue
+    Conectar Netlify
+        Iniciar sesión en netlify.com
+        "New site from Git" → seleccionar repositorio GitHub
+    Configurar build
+        Build command: npm run build
+        Publish directory: dist
+    Dominio gratuito
+        Netlify asigna: developper-inc-xxx.netlify.app
+        (Opcional: comprar dominio personalizado después)
+    Activar formularios
+        Añadir data-netlify="true" al formulario HTML
+        Netlify detecta automáticamente al hacer deploy
+
+9. ASSETS NECESARIOS (Placeholders)
+Table
+Tipo	Descripción	Fuente sugerida
+Ilustraciones de servicios	Íconos/ilustraciones para cada servicio	unDraw, Heroicons, Phosphor Icons
+Ilustración equipo	Avatares abstractos de personas	unDraw, Blush
+Ilustración Nosotros	Gráfico de trabajo en equipo	unDraw
+Logo	"Developper Inc" en tipografía limpia	Crear con texto + ícono simple
+
+    Todas las imágenes deben ser SVG o WebP para rendimiento óptimo.
+
+10. CHECKLIST PRE-DESARROLLO
+
+    [ ] Definir precios reales para la sección de Precios
+    [ ] Crear/confirmar nombres del equipo
+    [ ] Escribir testimonios reales (o confirmar que se usan placeholders)
+    [ ] Elegir ilustraciones específicas de unDraw/Heroicons
+    [ ] Crear cuenta en Netlify
+    [ ] Crear repositorio en GitHub
+    [ ] Verificar que el nombre "Developper Inc" no tiene conflictos de marca
+
+11. RESUMEN DE DECISIONES CLAVE
+Table
+Decisión	Justificación
+Vue 3 (no React/Angular)	Curva de aprendizaje amigable, documentación clara, perfecto para landing pages
+Tailwind CSS	Utilidades predefinidas, no necesitas escribir CSS manual
+Sin base de datos	Landing page estática, información no cambia frecuentemente
+Netlify Forms	Gratuito, sin backend, cumple requisito "solo frontend"
+Ilustraciones > Fotos	Más flexible, no requiere sesión fotográfica, estilo coherente
+Multilenguaje con JSON	Simple, no requiere CMS complejo
+Modo claro único	Reduce complejidad de diseño, consistente con estilo denso
+12. PARA MOCKUPS EN GOOGLE STITCH
+Instrucciones para el diseñador de mockups:
+
+    Canvas: 1440px de ancho (desktop), 375px (mobile)
+    Estilo visual: Moderno tecnológico, denso en información, mucho contenido por pantalla
+    Colores base: Azul #2563EB + Cian #06B6D4 + Grises
+    Tipografía: Inter (sans-serif) en todos los textos
+    Elementos clave a mostrar:
+        Navbar fijo con logo + menú + ES/EN
+        Hero con gradiente suave + slogan grande
+        Grid de tarjetas de servicios con íconos
+        Carrusel de testimonios
+        Tabla de precios con plan destacado
+        Formulario de contacto limpio
+    Animaciones a indicar: Flechas de scroll, indicadores de hover, transiciones de carrusel
+
+Documento versión 1.0
+Fecha: 24 de mayo de 2026
+Proyecto: Developper Inc Landing Page
+Tecnologías: Vue 3 + HTML5 + Tailwind CSS + Netlify
